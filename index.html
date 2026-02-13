@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Pookie❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink1: #ff9ecf;
+  --pink2: #ff4d88;
+  --purple: #5e2b97;
+  --cream: #fff5e6;
+  --glass: rgba(255,255,255,0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, var(--pink1), var(--pink2), var(--purple));
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: white;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glass Card */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  box-shadow: 0 0 40px rgba(255,255,255,0.3);
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1, h2 {
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.primary {
+  background: white;
+  color: var(--pink2);
+}
+
+.primary:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px white;
+}
+
+.secondary {
+  background: var(--pink2);
+  color: white;
+}
+
+.secondary:hover {
+  transform: scale(1.1);
+}
+
+.handwritten {
+  font-family: 'Pacifico', cursive;
+}
+
+/* Heart Animation */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(0); opacity: 1;}
+  to {transform: translateY(-100vh); opacity: 0;}
+}
+
+/* Slider */
+input[type=range] {
+  width: 80%;
+}
+
+/* Countdown */
+.countdown {
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+
+/* Cream Ending */
+.ending {
+  background: var(--cream);
+  color: var(--purple);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<section id="intro">
+  <div class="card">
+    <h1 id="typeText"></h1>
+    <button class="primary" onclick="startChaos()">Click if you love me 👀</button>
+  </div>
+</section>
+
+<!-- SECTION 3 Love Letter -->
+<section id="loveLetter" style="display:none;">
+  <div class="card">
+    <h2>Jordin ❤️</h2>
+    <p>You are the best wifey ever.</p>
+    <p>Every day with you feels like the best part of my life.</p>
+    <p>You are my peace in chaos, my comfort in silence,</p>
+    <p>and my happiness in every moment.</p>
+    <p>Sorry I let the distance limit...buh I really do care about you and I'm trying to make it better.</p>
+    <br>
+    <p><strong>I love you more than words — but I made this website to try anyway.</strong></p>
+  </div>
+</section>
+
+<!-- SECTION 4 Interactive -->
+<section id="interactive" style="display:none;">
+  <div class="card">
+    <h2>How much do you love me? 😌</h2>
+    <input type="range" min="0" max="100" value="50" oninput="snapInfinity(this)">
+    <h3 id="sliderValue">Infinity ♾️❤️</h3>
+
+    <br><br>
+
+    <h2>Reasons I Love You 💕</h2>
+    <button class="secondary" onclick="newReason()">Show me a reason</button>
+    <p id="reasonText"></p>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+</section>
+
+<!-- SECTION 5 Ending -->
+<section class="ending" id="ending" style="display:none;">
+  <div class="card">
+    <h2>So… Will you be my Valentine?</h2>
+    <button class="primary" onclick="finalYes()">Yes 💕</button>
+    <button class="primary" onclick="finalYes()">Obviously yes 😌</button>
+    <h3 id="finalMessage"></h3>
+  </div>
+</section>
+
+<script>
+// PERSONALIZATION
+const girlfriendName = "Jordin";
+const nextDateDays = 30;
+
+// Typing Effect
+const introText = [
+"In a world where nothing is certain…",
+"One thing is.",
+"You.",
+"Hi my love ❤️ I made this just for you."
+];
+
+let i = 0;
+function typeSequence() {
+  if (i < introText.length) {
+    document.getElementById("typeText").innerText = introText[i];
+    i++;
+    setTimeout(typeSequence, 2000);
+  }
+}
+typeSequence();
+
+// Chaos Mode
+function startChaos() {
+  createHearts(25);
+  alert("Wait… are you SURE you love me?");
+  document.getElementById("loveLetter").style.display = "flex";
+  document.getElementById("interactive").style.display = "flex";
+  document.getElementById("ending").style.display = "flex";
+  window.scrollTo({top: window.innerHeight, behavior: 'smooth'});
+}
+
+// Floating Hearts
+function createHearts(num) {
+  for (let i = 0; i < num; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+// Slider Infinity
+function snapInfinity(slider) {
+  slider.value = 100;
+  document.getElementById("sliderValue").innerText = "Infinity ♾️❤️";
+}
+
+// Reasons Generator
+const reasons = [
+"The way you laugh",
+"The way you sound like baby when your telling me sthg",
+"Your smile",
+"Your kindness",
+"The way you make everything better",
+"Because you’re you. And that’s everything."
+];
+
+function newReason() {
+  const random = reasons[Math.floor(Math.random() * reasons.length)];
+  document.getElementById("reasonText").innerText = random;
+}
+
+// Countdown
+const countdown = document.getElementById("countdown");
+const futureDate = new Date();
+futureDate.setDate(futureDate.getDate() + nextDateDays);
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = futureDate - now;
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  countdown.innerText = "Time until our next adventure together: " + days + " days ❤️";
+}, 1000);
+
+// Final Yes
+function finalYes() {
+  createHearts(50);
+  document.getElementById("finalMessage").innerText = "I knew it. Forever starts with you. 💖";
+}
+
+</script>
+
+</body>
+</html>
